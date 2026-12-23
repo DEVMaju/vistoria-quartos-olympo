@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Olympo | Status de Construção &amp; Programação</title>
+<link rel="icon" href="logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Barlow:wght@400;600&family=Kanit:ital,wght@1,700;1,900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <img src="logo.png" alt="Logo Olympo">
+  <div><h1>Sistema Integrado de Checagem de Status de Construção &amp; Programação</h1><p id="sync">Progressão de construção da ambientação do Olympo</p></div>
+  <nav><a href="#painel">Painel</a><a href="#construcao">Construção</a><a href="#programacao">Programação</a><button id="som" type="button"><svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" aria-hidden="true"><path d="M3 9v6h4l5 4V5L7 9z" fill="currentColor"/><path class="on" d="M16 8q3 4 0 8M19 5q5 7 0 14"/><path class="off" d="M16 9l6 6M22 9l-6 6"/></svg></button><button id="entrar" type="button" hidden>Entrar</button></nav>
+</header>
+<main>
+  <section class="placar" id="placar"></section>
+  <section class="filtros">
+    <input id="busca" type="search" placeholder="Buscar quarto">
+    <select id="setor"><option value="">Todos os setores</option></select>
+    <select id="sit"><option value="">Todos</option><option value="falta">O que falta</option><option value="zero">Sem iniciar</option><option value="meio">Em andamento</option><option value="ok">Concluídos</option></select>
+    <button id="novo" type="button" hidden>Adicionar quarto</button>
+  </section>
+  <div id="quadro"></div>
+</main>
+<dialog id="ficha"></dialog>
+<dialog id="acesso"><form class="face" method="dialog"><h3>Entrar na equipe</h3>
+  <label class="campo">Usuário<input id="usuario" autocomplete="username" required></label>
+  <label class="campo">Senha<input id="senha" type="password" autocomplete="current-password" required></label>
+  <p id="erro" role="alert"></p><button class="botao">Entrar</button> <button class="botao" value="cancelar" formnovalidate>Cancelar</button></form></dialog>
+<dialog id="criar"><form class="face" method="dialog"><h3>Adicionar quarto</h3>
+  <label class="campo">Categoria (escolha ou digite uma nova)<input id="novo-setor" list="lista-setores" maxlength="60" required></label><datalist id="lista-setores"></datalist>
+  <label class="campo">Nome do quarto<input id="novo-nome" maxlength="120" required></label>
+  <button class="botao">Adicionar</button> <button class="botao" value="cancelar" formnovalidate>Cancelar</button></form></dialog>
+<dialog id="zoom"><img alt="Print ampliado"></dialog>
+<div id="virada" aria-hidden="true"><img src="logo.png" alt=""></div>
+<script src="rooms.js"></script><script src="app.js"></script>
+</body>
+</html>
